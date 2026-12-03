@@ -1,0 +1,466 @@
+{
+  "tools": [
+    {
+      "name": "create_merge_request",
+      "description": "Open a merge request. draft=true prefixes the title with 'Draft: '.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source_branch": {
+            "type": "string",
+            "description": "Head branch."
+          },
+          "target_branch": {
+            "type": "string",
+            "description": "Base branch."
+          },
+          "title": {
+            "type": "string",
+            "description": "Title."
+          },
+          "description": {
+            "type": "string",
+            "description": "Body."
+          },
+          "draft": {
+            "type": "boolean",
+            "description": "Open as a draft."
+          },
+          "remove_source_branch": {
+            "type": "boolean",
+            "description": "Delete the source branch on merge."
+          }
+        },
+        "required": [
+          "source_branch",
+          "target_branch",
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "update_merge_request",
+      "description": "Edit a merge request's title or description, set draft true or false, or close or reopen it with state_event.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "merge_request_iid": {
+            "type": "integer",
+            "description": "The merge request's iid."
+          },
+          "title": {
+            "type": "string",
+            "description": "New title."
+          },
+          "description": {
+            "type": "string",
+            "description": "New body."
+          },
+          "draft": {
+            "type": "boolean",
+            "description": "Set or clear draft status."
+          },
+          "state_event": {
+            "type": "string",
+            "description": "close or reopen."
+          }
+        },
+        "required": [
+          "merge_request_iid"
+        ]
+      }
+    },
+    {
+      "name": "get_merge_request",
+      "description": "Read a merge request: state, draft, head and base, merge status, labels, description, source_project_id and target_project_id.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "merge_request_iid": {
+            "type": "integer",
+            "description": "The merge request's iid."
+          }
+        },
+        "required": [
+          "merge_request_iid"
+        ]
+      }
+    },
+    {
+      "name": "get_merge_request_diffs",
+      "description": "Read a merge request's changed files with their diffs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "merge_request_iid": {
+            "type": "integer",
+            "description": "The merge request's iid."
+          },
+          "per_page": {
+            "type": "integer",
+            "description": "Page size, up to 100."
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page number."
+          }
+        },
+        "required": [
+          "merge_request_iid"
+        ]
+      }
+    },
+    {
+      "name": "create_merge_request_note",
+      "description": "Post a top-level comment on a merge request.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "merge_request_iid": {
+            "type": "integer",
+            "description": "The merge request's iid."
+          },
+          "body": {
+            "type": "string",
+            "description": "Comment text."
+          }
+        },
+        "required": [
+          "merge_request_iid",
+          "body"
+        ]
+      }
+    },
+    {
+      "name": "mr_discussions",
+      "description": "List a merge request's discussions (threads) with their notes, authors, resolved flags and positions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "merge_request_iid": {
+            "type": "integer",
+            "description": "The merge request's iid."
+          },
+          "per_page": {
+            "type": "integer",
+            "description": "Page size, up to 100."
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page number."
+          }
+        },
+        "required": [
+          "merge_request_iid"
+        ]
+      }
+    },
+    {
+      "name": "create_merge_request_discussion_note",
+      "description": "Reply in an existing discussion (thread).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "merge_request_iid": {
+            "type": "integer",
+            "description": "The merge request's iid."
+          },
+          "discussion_id": {
+            "type": "string",
+            "description": "The discussion (thread) id."
+          },
+          "body": {
+            "type": "string",
+            "description": "Reply text."
+          }
+        },
+        "required": [
+          "merge_request_iid",
+          "discussion_id",
+          "body"
+        ]
+      }
+    },
+    {
+      "name": "resolve_merge_request_thread",
+      "description": "Resolve (resolved=true) or reopen a discussion.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "merge_request_iid": {
+            "type": "integer",
+            "description": "The merge request's iid."
+          },
+          "discussion_id": {
+            "type": "string",
+            "description": "The discussion (thread) id."
+          },
+          "resolved": {
+            "type": "boolean",
+            "description": "true to resolve."
+          }
+        },
+        "required": [
+          "merge_request_iid",
+          "discussion_id",
+          "resolved"
+        ]
+      }
+    },
+    {
+      "name": "get_merge_request_approval_state",
+      "description": "Read approval rules and who approved. The review decision comes from `approved` on /approvals, returned here as approvals.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "merge_request_iid": {
+            "type": "integer",
+            "description": "The merge request's iid."
+          }
+        },
+        "required": [
+          "merge_request_iid"
+        ]
+      }
+    },
+    {
+      "name": "merge_merge_request",
+      "description": "Merge once the pipeline succeeds (auto_merge true) or now. Branch protection and approval rules still decide.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "merge_request_iid": {
+            "type": "integer",
+            "description": "The merge request's iid."
+          },
+          "auto_merge": {
+            "type": "boolean",
+            "description": "Merge when the pipeline succeeds."
+          },
+          "squash": {
+            "type": "boolean",
+            "description": "Squash commits."
+          },
+          "sha": {
+            "type": "string",
+            "description": "Head SHA the merge must match."
+          },
+          "should_remove_source_branch": {
+            "type": "boolean",
+            "description": "Delete the source branch."
+          }
+        },
+        "required": [
+          "merge_request_iid"
+        ]
+      }
+    },
+    {
+      "name": "list_pipelines",
+      "description": "List pipelines, newest first; filter by sha or ref.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sha": {
+            "type": "string",
+            "description": "Commit SHA."
+          },
+          "ref": {
+            "type": "string",
+            "description": "Branch or tag."
+          },
+          "status": {
+            "type": "string",
+            "description": "Pipeline status."
+          },
+          "per_page": {
+            "type": "integer",
+            "description": "Page size, up to 100."
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page number."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "list_pipeline_jobs",
+      "description": "List a pipeline's jobs with status, allow_failure and web_url.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pipeline_id": {
+            "type": "integer",
+            "description": "Pipeline id."
+          },
+          "per_page": {
+            "type": "integer",
+            "description": "Page size, up to 100."
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page number."
+          }
+        },
+        "required": [
+          "pipeline_id"
+        ]
+      }
+    },
+    {
+      "name": "get_pipeline_job_output",
+      "description": "Read a job's log.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "integer",
+            "description": "Job id."
+          }
+        },
+        "required": [
+          "job_id"
+        ]
+      }
+    },
+    {
+      "name": "retry_pipeline_job",
+      "description": "Re-run one job.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "integer",
+            "description": "Job id."
+          }
+        },
+        "required": [
+          "job_id"
+        ]
+      }
+    },
+    {
+      "name": "create_branch",
+      "description": "Create a branch from a ref.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "branch": {
+            "type": "string",
+            "description": "New branch name."
+          },
+          "ref": {
+            "type": "string",
+            "description": "Branch, tag or SHA to start from."
+          }
+        },
+        "required": [
+          "branch",
+          "ref"
+        ]
+      }
+    },
+    {
+      "name": "push_files",
+      "description": "Commit files to a branch through the API: files is a list of {file_path, content}; each is created or updated as needed. Never the default branch.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "branch": {
+            "type": "string",
+            "description": "Target branch."
+          },
+          "commit_message": {
+            "type": "string",
+            "description": "Commit message."
+          },
+          "files": {
+            "type": "array",
+            "description": "List of {file_path, content}.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "file_path": {
+                  "type": "string"
+                },
+                "content": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "file_path",
+                "content"
+              ]
+            }
+          },
+          "start_branch": {
+            "type": "string",
+            "description": "Create the branch from this one."
+          }
+        },
+        "required": [
+          "branch",
+          "commit_message",
+          "files"
+        ]
+      }
+    },
+    {
+      "name": "get_file_contents",
+      "description": "Read a file at a ref; content is returned decoded.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "file_path": {
+            "type": "string",
+            "description": "Path in the repository."
+          },
+          "ref": {
+            "type": "string",
+            "description": "Branch, tag or SHA."
+          }
+        },
+        "required": [
+          "file_path",
+          "ref"
+        ]
+      }
+    },
+    {
+      "name": "list_project_members",
+      "description": "List project members including inherited ones, with username and access_level (30 Developer, 40 Maintainer, 50 Owner).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "per_page": {
+            "type": "integer",
+            "description": "Page size, up to 100."
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page number."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "get_merge_request_reviewers",
+      "description": "Read each reviewer's username and review state (mergeRequestInteraction.reviewState, such as REQUESTED_CHANGES or APPROVED). Read-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "merge_request_iid": {
+            "type": "integer",
+            "description": "The merge request's iid."
+          }
+        },
+        "required": [
+          "merge_request_iid"
+        ]
+      }
+    }
+  ]
+}

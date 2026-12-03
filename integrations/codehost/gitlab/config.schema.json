@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "botLogins": {
+      "type": "array",
+      "description": "The usernames the factory posts as, such as acme-factory. Their notes count as the team's; other bots' are machine findings.",
+      "default": [],
+      "items": {"type": "string", "minLength": 1}
+    },
+    "teamLogins": {
+      "type": "array",
+      "description": "The people who direct the factory. When set, only their reviews and notes and the factory's own count as the team's, in place of project members with the Developer role or higher. Set it when project or group membership is wider than the team.",
+      "default": [],
+      "items": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*\\Z"}
+    },
+    "host": {
+      "type": "string",
+      "description": "GitLab hostname, default gitlab.com."
+    }
+  }
+}

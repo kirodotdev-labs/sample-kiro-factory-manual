@@ -50,8 +50,8 @@
       "properties": {
         "slug": {
           "type": "string",
-          "pattern": "^[^/\\s]+/[^/\\s]+$",
-          "description": "owner/name on the code host."
+          "pattern": "^[^/\\s]+(/[^/\\s]+)+$",
+          "description": "owner/name on the code host, or a project's full path under nested groups (GitLab)."
         },
         "defaultBranch": {
           "type": "string",

@@ -271,6 +271,15 @@ class RenderTest(unittest.TestCase):
     def test_invalid_config_fails(self):
         self.assertIn("slug", self._broken(lambda d: edit_config(d, lambda c: c["repo"].pop("slug"))))
 
+    def test_repo_slug_takes_a_nested_project_path_but_not_a_bare_name(self):
+        def set_slug(value):
+            return lambda d: edit_config(d, lambda c: c["repo"].update(slug=value))
+        for bad in ("widgets", "acme//widgets", "acme/widgets/", "acme/wid gets"):
+            self.assertIn("slug", self._broken(set_slug(bad)), bad)
+        tmp = copy_acme()
+        set_slug("group/sub/team/widgets")(tmp)
+        render(instance=tmp)
+
     def test_required_integration_missing_fails(self):
         self.assertIn("publishing", self._broken(lambda d: edit_config(d, lambda c: c["integrations"].pop("publishing"))))
 

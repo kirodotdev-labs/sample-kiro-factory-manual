@@ -203,6 +203,13 @@ class RunRecordTest(unittest.TestCase):
             self.assertNotIn(token, rec[field])
             self.assertIn("author bot-person", rec[field])
 
+    def test_a_record_masks_a_gitlab_token_by_variable_and_by_shape(self):
+        env_token, shape = "Zk9" * 8, "glpat-" + "B" * 20
+        rec = self._failing_run_printing(f"tok {env_token} shape {shape} done", {"GITLAB_TOKEN": env_token})
+        for field in ("trace", "summary", "error"):
+            self.assertNotIn(env_token, rec[field])
+            self.assertNotIn(shape, rec[field])
+
     def test_a_secret_cut_by_the_tail_leaves_no_fragment(self):
         secret = "Zq" * 20
         text = secret + "x" * (self.rw.TAIL_CHARS - len(secret) // 2)
