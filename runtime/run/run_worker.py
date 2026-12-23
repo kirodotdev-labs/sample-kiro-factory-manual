@@ -77,8 +77,8 @@ BASE_ENV = frozenset({"PATH", "HOME", "USER", "LOGNAME", "SHELL", "LANG", "TMPDI
 # the contents of integration files under a `*File` key, the token shapes a run commonly holds, and the
 # password in a URL. This guards against an accidental print of the factory's own secrets; anything else a
 # run prints is the run's to keep out of its output.
-KNOWN_SECRET_ENV = ("KIRO_API_KEY", "GH_TOKEN", "GITHUB_TOKEN", "AWS_SECRET_ACCESS_KEY", "AWS_SESSION_TOKEN")
-TOKEN_RE = re.compile(r"(?<![A-Za-z0-9])(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|ksk_[A-Za-z0-9_-]{16,}"
+KNOWN_SECRET_ENV = ("KIRO_API_KEY", "GH_TOKEN", "GITHUB_TOKEN", "GITLAB_TOKEN", "AWS_SECRET_ACCESS_KEY", "AWS_SESSION_TOKEN")
+TOKEN_RE = re.compile(r"(?<![A-Za-z0-9])(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|glpat-[A-Za-z0-9_-]{20,}|ksk_[A-Za-z0-9_-]{16,}"
                       r"|(?:AKIA|ASIA)[0-9A-Z]{16})"
                       r"|(?<=://)[^/\s:@\"]*:[^/\s@\"]+(?=@)")
 MIN_SECRET_CHARS = 8  # shorter values are flags and names, and masking them would garble the trace

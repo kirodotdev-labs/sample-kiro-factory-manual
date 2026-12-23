@@ -1,0 +1,198 @@
+{
+  "tools": [
+    {
+      "name": "list_issues",
+      "description": "Every issue on the board (the configured project, limited to the scope label), paged to completion, as item records. state: opened or closed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "opened",
+              "closed"
+            ],
+            "default": "opened"
+          },
+          "updated_after": {
+            "type": "string",
+            "description": "ISO 8601; keep issues updated since."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_issue",
+      "description": "One issue as an item record, with its complete comment list (system notes dropped); each comment has its note id, author, time and whether the author is on the team.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "issue_iid": {
+            "type": "string",
+            "description": "The issue's iid (its number in the project), as returned by list_issues."
+          }
+        },
+        "required": [
+          "issue_iid"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_issue",
+      "description": "Create an open issue on the board, in the intake column, with the scope label added. Never sets an assignee. description starts with the attribution header.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "description"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_issue",
+      "description": "Apply several changes to one issue: the comment is posted first, then labels, column and state change in one write. status: open, closed or not_planned. Never sets an assignee.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "issue_iid": {
+            "type": "string",
+            "description": "The issue's iid (its number in the project), as returned by list_issues."
+          },
+          "add_labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "remove_labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "column": {
+            "type": "string",
+            "enum": [
+              "intake",
+              "review",
+              "release"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "closed",
+              "not_planned"
+            ]
+          },
+          "comment": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "issue_iid"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_issue_note",
+      "description": "Append a comment to an issue. body starts with the attribution header.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "issue_iid": {
+            "type": "string",
+            "description": "The issue's iid (its number in the project), as returned by list_issues."
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "issue_iid",
+          "body"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_issue_note",
+      "description": "Replace the whole body of a comment the factory wrote. Never a human's comment.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "issue_iid": {
+            "type": "string",
+            "description": "The issue's iid (its number in the project), as returned by list_issues."
+          },
+          "note_id": {
+            "type": "string",
+            "description": "The comment's id from get_issue."
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "issue_iid",
+          "note_id",
+          "body"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_labels",
+      "description": "Every label of the board's project.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_label",
+      "description": "Create a project label (adding a missing label to an issue also creates it).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string",
+            "default": "#428BCA"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

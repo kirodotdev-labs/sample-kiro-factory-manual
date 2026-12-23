@@ -45,7 +45,7 @@
     },
     "env": {
       "type": "array",
-      "description": "The environment variables a run keeps, by name, on top of PATH, HOME, USER, LOGNAME, SHELL, LANG, LC_*, TMPDIR, TZ, every FACTORY_* and those the harness declares. List what the agent's credentials, the code host CLI, the integrations and the repo's build read, such as KIRO_API_KEY, GH_TOKEN, AWS_PROFILE or AWS_REGION, SSH_AUTH_SOCK and a toolchain's JAVA_HOME. Without this key a run keeps the whole environment it is started in.",
+      "description": "The environment variables a run keeps, by name, on top of PATH, HOME, USER, LOGNAME, SHELL, LANG, LC_*, TMPDIR, TZ, every FACTORY_* and those the harness declares. List what the agent's credentials, the code host CLI, the integrations and the repo's build read, such as KIRO_API_KEY, GH_TOKEN, GITLAB_TOKEN, AWS_PROFILE or AWS_REGION, SSH_AUTH_SOCK and a toolchain's JAVA_HOME. Without this key a run keeps the whole environment it is started in.",
       "items": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*\\Z"}
     },
     "integrationOverrides": {
