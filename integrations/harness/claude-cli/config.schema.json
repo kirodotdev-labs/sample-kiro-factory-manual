@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "required": [],
+  "additionalProperties": false,
+  "properties": {
+    "binary": { "type": "string", "description": "The claude executable. Default claude." },
+    "model": { "type": "string", "description": "Model alias or id when a worker sets none." },
+    "bare": { "type": "boolean", "description": "Run with --bare, which skips hooks, auto memory, CLAUDE.md and the user's skills, plugins and MCP servers. Needs ANTHROPIC_API_KEY (or a cloud provider's credentials), since bare mode never reads a login. Default false." },
+    "maxTurns": { "type": "integer", "minimum": 1, "description": "Passed as --max-turns. Default: no limit." },
+    "maxBudgetUsd": { "type": "number", "exclusiveMinimum": 0, "description": "Passed as --max-budget-usd. Default: no limit." },
+    "creditsPerUsd": { "type": "number", "exclusiveMinimum": 0, "description": "Run records show credits as Claude Code's estimated cost in USD times this factor. Unset, runs record no credits." },
+    "extraArgs": { "type": "array", "items": { "type": "string" }, "description": "Appended to every claude argv, after the instruction. Must not set --output-format, --verbose or --permission-mode." }
+  }
+}

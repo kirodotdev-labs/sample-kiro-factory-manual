@@ -1,0 +1,5 @@
+{
+  "_README": "What the claude-cli harness's render writes per agent worker, as claude/<worker>/worker.json: the context files and skills the worker loads, as bundle-relative paths. Its install turns them into the files Claude Code reads (claude/<worker>/context.md for --append-system-prompt-file and claude/<worker>/.claude/skills/ for --add-dir). The MCP servers go in claude/<worker>/mcp.json, in the shape --mcp-config takes. Edit this file to change what every worker.json carries beyond those.",
+  "context": [],
+  "skills": []
+}
